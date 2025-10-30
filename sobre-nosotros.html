@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aquí y Ahora — Podcast sobre ludopatía</title>
+  <meta name="description" content="Podcast ‘Aquí y Ahora’: historias reales, datos y prevención sobre la ludopatía. Escúchalo, participa y encuentra recursos de ayuda." />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --azul:#00343F;
+      --rojo:#AF3B26;
+      --acento:#BD612A;
+      --acento2:#DC8D2B;
+      --beige:#F5E8D0;
+      --blanco:#ffffff;
+      --gris:#93B3B3;
+      --maxw:1140px;
+      --radius:18px;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:var(--blanco);color:#0f172a;font-family:'Poppins',sans-serif;line-height:1.6}
+    a{color:var(--azul);text-decoration:none}
+    img{max-width:100%;height:auto;display:block}
+    .wrap{max-width:var(--maxw);margin-inline:auto;padding:0 20px}
+    #bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 600px at var(--mx,50%) var(--my,50%), rgba(0,52,63,.15), transparent 60%)}
+
+    /* HEADER */
+    header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid rgba(0,0,0,.08)}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand img{width:42px;height:42px;border-radius:50%}
+    .brand .title{font-weight:700;font-size:1.15rem;color:var(--azul)}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;align-items:center}
+    nav a{padding:8px 12px;border-radius:999px;font-weight:500}
+    nav a:hover{background:rgba(0,52,63,.08)}
+    .cta{background:var(--azul);color:var(--beige);padding:10px 14px;border-radius:999px;font-weight:600}
+    .back-btn{background:var(--acento);color:var(--beige);padding:10px 14px;border-radius:999px;font-weight:600;border:none;cursor:pointer;transition:.2s}
+    .back-btn:hover{opacity:.85;transform:translateY(-1px)}
+
+    section{padding:60px 0;border-top:1px solid rgba(0,52,63,.08)}
+    h1,h2{color:var(--azul);margin:0 0 24px;font-weight:700}
+    h1{font-size:clamp(2rem,5vw,3rem)}
+    .grid{display:grid;gap:22px}
+    .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;border:1px solid rgba(0,0,0,.06)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;padding:70px 0}
+    .eyebrow{color:var(--rojo);text-transform:uppercase;font-weight:700;letter-spacing:.12em;font-size:.9rem}
+    .lead{font-size:1.08rem;color:#334155}
+    .badge{display:inline-flex;align-items:center;gap:10px;background:var(--azul);color:var(--beige);padding:10px 14px;border-radius:var(--radius)}
+    .hero-card{background:var(--azul);color:var(--beige);padding:22px;border-radius:var(--radius)}
+
+    .prose{max-width:75ch}
+    .prose p{margin:0 0 1rem;color:#0f172a}
+    blockquote{border-left:4px solid var(--acento);margin:1rem 0;padding:.6rem 1rem;background:rgba(189,97,42,.06);border-radius:8px}
+
+    footer{background:var(--azul);color:var(--beige);padding:50px 0;margin-top:60px;text-align:center}
+    footer a{color:var(--beige);text-decoration:underline}
+
+    @media (max-width: 900px){.hero{grid-template-columns:1fr}.grid.cols-3{grid-template-columns:1fr 1fr}}
+    @media (max-width: 640px){nav ul{flex-wrap:wrap;gap:10px}.back-btn{margin-top:6px}}
+  </style>
+</head>
+
+<body>
+  <canvas id="bg"></canvas>
+
+  <header class="site">
+    <div class="wrap topbar">
+      <div class="brand">
+        <img src="img/logo.png" alt="Logo Aquí y Ahora">
+        <div class="title">AQUÍ Y AHORA</div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#/home">Inicio</a></li>
+          <li><a href="#/episodios">Episodios</a></li>
+          <li><a href="#/educacion">Educación</a></li>
+          <li><a href="#/sobre-nosotros">Sobre nosotros</a></li>
+          <li><a href="#/contacto" class="cta">Contacto</a></li>
+          <li><button class="back-btn" onclick="history.back()">← Volver atrás</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="wrap">
+    <!-- HOME -->
+    <section class="route active" data-route="home">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Podcast sobre ludopatía</div>
+          <h1>Historias reales, datos claros,<br>conciencia aquí y ahora</h1>
+          <p class="lead">Episodios con expertos, testimonios y recursos prácticos para prevenir y acompañar desde la empatía.</p>
+          <div class="badge"><img src="img/logo.png" alt="logo" style="width:30px;height:30px;border-radius:50%">Nuevo episodio cada 2 semanas</div>
+        </div>
+        <aside class="hero-card">
+          <div class="chip">Escúchalo</div>
+          <div class="title">¿Cuánto cuesta realmente una apuesta?</div>
+          <p>Disponible en Spotify y YouTube.</p>
+          <div class="actions">
+            <a class="btn alt" href="#">Spotify</a>
+            <a class="btn" href="#">YouTube</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section class="route" data-route="sobre-nosotros">
+      <h2>Sobre nosotros</h2>
+
+      <div class="card prose">
+        <p><strong>Aquí y Ahora</strong> es un podcast creado por <strong>Pau</strong> y <strong>Anthony</strong>, dos jóvenes con una idea clara: hablar sin miedo sobre los temas que afectan a nuestra generación y que muchas veces se esconden detrás del silencio. Desde Barcelona, decidimos transformar una preocupación real —la creciente normalización de las apuestas y la ludopatía entre los jóvenes— en un proyecto de comunicación con propósito: <strong>crear conciencia, informar y acompañar</strong>.</p>
+        <p>La idea nació de una conversación entre amigos. Nos dimos cuenta de que muchos jóvenes apostaban sin saber realmente lo que hay detrás de cada clic. Las casas de apuestas, los anuncios y los influencers presentan el juego como diversión, pero muy pocos hablan de las consecuencias reales. De esa inquietud surgió el deseo de dar voz a quienes viven, estudian o han superado esta adicción. Así nació <em>Aquí y Ahora</em>, un espacio donde se habla desde la empatía y la verdad.</p>
+        <p>Cada episodio aborda la ludopatía desde una perspectiva distinta...</p>
+        <blockquote><strong>“Porque creemos que el cambio no empieza mañana, ni dentro de un mes, ni en otro lugar.<br>Empieza aquí y ahora.”</strong></blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© <span id="year"></span> Aquí y Ahora · Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Router simple
+    const routes = document.querySelectorAll('.route');
+    function render(){
+      const hash = location.hash.replace('#/','') || 'home';
+      routes.forEach(r=>r.classList.toggle('active', r.dataset.route===hash));
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    window.addEventListener('hashchange', render);
+    render();
+
+    // Fondo interactivo
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles, mouse = {x:innerWidth/2, y:innerHeight/2};
+    function resize(){
+      w = canvas.width = innerWidth;
+      h = canvas.height = innerHeight;
+      initParticles();
+    }
+    window.addEventListener('resize', resize);
+    function initParticles(){
+      const count = Math.min(140, Math.floor((w*h)/18000));
+      particles = Array.from({length:count},()=>({
+        x: Math.random()*w,
+        y: Math.random()*h,
+        vx: (Math.random()-.5)*0.4,
+        vy: (Math.random()-.5)*0.4,
+        r: Math.random()*2+0.6
+      }));
+    }
+    window.addEventListener('mousemove', e=>{
+      mouse.x=e.clientX; mouse.y=e.clientY;
+      document.documentElement.style.setProperty('--mx', mouse.x+'px');
+      document.documentElement.style.setProperty('--my', mouse.y+'px');
+    });
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      for(let i=0;i<particles.length;i++){
+        const p = particles[i];
+        const dx = (mouse.x - p.x), dy = (mouse.y - p.y);
+        p.vx += dx * 0.00003; p.vy += dy * 0.00003;
+        p.vx *= 0.98; p.vy *= 0.98;
+        p.x += p.vx; p.y += p.vy;
+        if(p.x<0||p.x>w) p.vx*=-1;
+        if(p.y<0||p.y>h) p.vy*=-1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle='rgba(0,52,63,0.35)';
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    resize(); draw();
+  </script>
+</body>
+</html>

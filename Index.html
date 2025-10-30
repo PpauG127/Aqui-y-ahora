@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aquí y Ahora — Podcast sobre ludopatía</title>
+  <meta name="description" content="Podcast ‘Aquí y Ahora’: historias reales, datos y prevención sobre la ludopatía. Escúchalo, participa y encuentra recursos de ayuda." />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aquí y Ahora — Podcast sobre ludopatía" />
+  <meta property="og:description" content="Historias reales, datos y prevención. Episodios, blog, recursos y evento." />
+  <meta property="og:image" content="img/og-cover.png" />
+  <meta property="og:locale" content="es_ES" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Paleta de marca */
+      --azul:#00343F;         /* Azul petróleo principal */
+      --rojo:#AF3B26;         /* Naranja rojizo (acentos) */
+      --acento:#BD612A;       /* Acento secundario */
+      --acento2:#DC8D2B;      /* Acento cálido */
+      --beige:#F5E8D0;        /* Neutro claro tipo beige */
+      --blanco:#ffffff;
+      --gris:#93B3B3;
+
+      --maxw:1140px; --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html:focus-within{scroll-behavior:smooth}
+    html,body{margin:0;background:var(--blanco);color:#0f172a;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:var(--azul);text-decoration:none}
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{outline:3px solid var(--acento2);outline-offset:2px}
+    img{max-width:100%;height:auto;display:block}
+    .wrap{max-width:var(--maxw);margin-inline:auto;padding:0 20px}
+
+    /* Fondo interactivo */
+    #bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 600px at var(--mx,50%) var(--my,50%), rgba(0,52,63,.15), transparent 60%)}
+
+    /* Accesibilidad */
+    .skip-link{position:absolute;left:-9999px;top:auto;transition:all .2s}
+    .skip-link:focus{left:12px;top:12px;background:var(--azul);color:var(--beige);padding:8px 12px;border-radius:8px;z-index:1000}
+
+    /* Header */
+    header.site{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid rgba(0,0,0,.08)}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand img{width:42px;height:42px;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+    .brand .title{font-weight:700;font-size:1.15rem;letter-spacing:.02em;color:var(--azul)}
+    nav{display:flex;align-items:center;gap:16px}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{padding:8px 12px;border-radius:999px;font-weight:500}
+    nav a:hover{background:rgba(0,52,63,.08)} /* azul con alpha */
+    .cta{background:var(--azul);color:var(--beige);padding:10px 14px;border-radius:999px;font-weight:600}
+    .cta:hover{opacity:.92}
+
+    /* Grids y tarjetas */
+    section{padding:60px 0;border-top:1px solid rgba(0,52,63,.08)}
+    h1{font-weight:800;color:var(--azul);font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin:.2em 0}
+    h2{color:var(--azul);font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 24px;font-weight:700}
+    .grid{display:grid;gap:22px}
+    .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;border:1px solid rgba(0,0,0,.06);transform-style:preserve-3d;transition:transform .2s ease, box-shadow .2s ease}
+    .card:hover{transform:translateY(-2px) rotateX(2deg);box-shadow:0 20px 50px rgba(0,0,0,.12)}
+
+    /* Hero resumido (Home) */
+    .hero{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;padding:70px 0}
+    .eyebrow{color:var(--rojo);text-transform:uppercase;font-weight:700;letter-spacing:.12em;font-size:.9rem}
+    .lead{font-size:1.08rem;color:#334155}
+    .badge{display:inline-flex;align-items:center;gap:10px;background:var(--azul);color:var(--beige);padding:10px 14px;border-radius:var(--radius);box-shadow:var(--shadow);margin-top:18px}
+    .badge img{width:28px;height:28px;border-radius:50%}
+    .hero-card{background:var(--azul);color:var(--beige);padding:22px;border-radius:var(--radius);box-shadow:var(--shadow);border:6px solid rgba(147,179,179,.25)}
+    .hero-card .chip{display:inline-block;background:var(--acento);padding:6px 10px;border-radius:999px;font-weight:600;margin-bottom:8px}
+
+    /* Episodios */
+    .episode{display:flex;gap:16px}
+    .episode img{width:96px;height:96px;border-radius:12px;object-fit:cover;border:3px solid var(--azul)}
+    .episode .meta{font-size:.9rem;color:#64748b}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--azul);padding:10px 12px;border-radius:12px;color:var(--azul);font-weight:700;background:transparent}
+    .btn.alt{background:var(--azul);color:var(--beige);border-color:var(--azul)}
+    .btn:hover{transform:translateY(-1px)}
+
+    .tag{display:inline-block;background:rgba(175,59,38,.1);border:1px solid rgba(175,59,38,.2);color:var(--rojo);padding:3px 8px;border-radius:999px;font-size:.78rem;font-weight:700;margin-right:6px}
+
+    /* About */
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+    .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(0,52,63,.08);padding:8px 12px;border-radius:999px;margin:6px 8px 0 0;font-weight:700}
+
+    /* Resource + Blog + Merch */
+    .resource{display:flex;gap:14px;align-items:flex-start}
+    .resource .icon{width:42px;height:42px;min-width:42px;border-radius:50%;background:var(--azul);display:grid;place-items:center;color:var(--beige);font-weight:800}
+    .post{display:flex;gap:14px}
+    .post img{width:140px;height:100px;object-fit:cover;border-radius:12px}
+    .product{display:flex;gap:16px;align-items:center}
+    .product img{width:120px;height:120px;object-fit:cover;border-radius:12px;border:2px solid rgba(0,0,0,.06)}
+
+    /* Router (SPA) */
+    .route{display:none}
+    .route.active{display:block}
+
+    /* Footer */
+    footer{background:var(--azul);color:var(--beige);padding:50px 0;margin-top:60px}
+    footer a{color:var(--beige);text-decoration:underline}
+
+    /* Responsive */
+    @media (max-width: 980px){ .hero{grid-template-columns:1fr} .grid.cols-3{grid-template-columns:1fr 1fr} }
+    @media (max-width: 640px){
+      nav ul{display:none}
+      .grid.cols-3, .grid.cols-2{grid-template-columns:1fr}
+      .episode{flex-direction:column;align-items:center;text-align:center}
+      .episode img{width:100%;height:auto}
+      .post{flex-direction:column}
+      .product{flex-direction:column;align-items:flex-start}
+    }
+  </style>
+
+  <!-- ADDON (no toca lo anterior): hace visible que el logo es clicable -->
+  <style>
+    .brand{cursor:pointer}
+  </style>
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- HEADER -->
+  <header class="site" role="banner">
+    <div class="wrap topbar">
+      <div class="brand">
+        <img src="img/logo.png" alt="Logo Aquí y Ahora">
+        <div class="title">AQUÍ Y AHORA</div>
+      </div>
+      <nav aria-label="Menú principal">
+        <ul>
+          <li><a href="#/home">Inicio</a></li>
+          <li><a href="#/episodios">Episodios</a></li>
+          <li><a href="#/educacion">Educación</a></li>
+<li><a href="sobre-nosotros.html">Nosotros</a></li>
+          <li><a href="#/evento">Evento</a></li>
+          <li><a href="#/merch">Tienda</a></li>
+          <li><a href="#/blog">Blog</a></li>
+          <li><a href="#/suscripcion" class="cta">Suscríbete</a></li>
+          <li><a href="#/contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="wrap">
+    <!-- RUTA: HOME (resumen visual e interactivo) -->
+    <section class="route active" data-route="home">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Podcast sobre ludopatía</div>
+          <h1>Historias reales, datos claros,<br>conciencia aquí y ahora</h1>
+          <p class="lead">Episodios quincenales con expertos y testimonios, recursos prácticos y una comunidad que acompaña sin juzgar.</p>
+          <div class="badge"><img src="img/logo.png" alt="Logo mini"><span>Nuevo episodio cada 2 semanas</span></div>
+        </div>
+        <aside class="hero-card" role="complementary" aria-label="Escúchalo">
+          <div class="chip">Escúchalo</div>
+          <div class="title">¿Cuánto cuesta realmente una apuesta?</div>
+          <p>Disponible en tus plataformas favoritas.</p>
+          <div class="actions">
+            <a class="btn alt" href="#" target="_blank" rel="noopener">Spotify</a>
+            <a class="btn" href="#" target="_blank" rel="noopener">YouTube</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Tarjetas resumen -> llevan a páginas internas (SPA) -->
+      <section aria-label="Resumen de secciones">
+        <h2>Explora</h2>
+        <div class="grid cols-3">
+          <a class="card" href="#/episodios" aria-label="Ir a Episodios">
+            <h3 style="margin:0 0 8px">Episodios</h3>
+            <p>4 capítulos clave con psicología, legal y testimonios. <strong>Ver más →</strong></p>
+          </a>
+          <a class="card" href="#/educacion" aria-label="Ir a Educación y Prevención">
+            <h3 style="margin:0 0 8px">Educación y prevención</h3>
+            <p>Señales de alerta, herramientas y guías descargables. <strong>Ver más →</strong></p>
+          </a>
+          <a class="card" href="#/sobre-nosotros" aria-label="Ir a Sobre nosotros">
+            <h3 style="margin:0 0 8px">Sobre nosotros</h3>
+            <p>Misión, valores y equipo con un enfoque empático. <strong>Ver más →</strong></p>
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <!-- RUTA: EPISODIOS -->
+    <section class="route" data-route="episodios">
+      <h2>Episodios</h2>
+      <div class="grid">
+        <article class="card episode">
+          <img loading="lazy" src="img/portada-podcast.png" alt="Episodio 1 — Cuánto cuesta realmente una apuesta">
+          <div>
+            <h3 style="margin:0 0 6px">E01 · Cuánto cuesta realmente una apuesta</h3>
+            <div class="meta">Con la psicóloga invitada — 18:43</div>
+            <p>Cómo detectar cambios de conducta, relación con el dinero y uso de plataformas. Consejos accionables para familias y jóvenes.</p>
+            <div class="actions"><a class="btn alt" href="#" target="_blank" rel="noopener">Reproducir</a><a class="btn" href="#" target="_blank" rel="noopener">Spotify</a></div>
+          </div>
+        </article>
+        <article class="card episode">
+          <img loading="lazy" src="COVER_EP2.png" alt="Episodio 2 — Deuda y salud mental">
+          <div>
+            <h3 style="margin:0 0 6px">E02 · Deuda y salud mental</h3>
+            <div class="meta">Con testimonio en primera persona — 21:12</div>
+            <p>Ansiedad, aislamiento y culpa: entender el círculo vicioso y las rutas de salida.</p>
+            <div class="actions"><a class="btn alt" href="#" target="_blank" rel="noopener">Reproducir</a><a class="btn" href="#" target="_blank" rel="noopener">Spotify</a></div>
+          </div>
+        </article>
+        <article class="card episode">
+          <img loading="lazy" src="COVER_EP3.png" alt="Episodio 3 — Juego online y regulación">
+          <div>
+            <h3 style="margin:0 0 6px">E03 · Juego online y regulación</h3>
+            <div class="meta">Con abogada especializada — 19:05</div>
+            <p>Publicidad, límites legales y cómo afectan a los jóvenes. Qué cambia en 2025.</p>
+            <div class="actions"><a class="btn alt" href="#" target="_blank" rel="noopener">Reproducir</a><a class="btn" href="#" target="_blank" rel="noopener">Spotify</a></div>
+          </div>
+        </article>
+        <article class="card episode">
+          <img loading="lazy" src="img/placeholder-ep.png" alt="Episodio 4 — Matemática de las apuestas">
+          <div>
+            <h3 style="margin:0 0 6px">E04 · Matemática de las apuestas</h3>
+            <div class="meta">Con matemático invitado — 20:02</div>
+            <p>Probabilidades, sesgos cognitivos y por qué “la banca siempre gana”.</p>
+            <div class="actions"><a class="btn alt" href="#" target="_blank" rel="noopener">Reproducir</a><a class="btn" href="#" target="_blank" rel="noopener">Spotify</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- RUTA: EDUCACIÓN -->
+    <section class="route" data-route="educacion">
+      <h2>Educación y prevención</h2>
+      <div class="grid cols-3">
+        <div class="card resource"><div class="icon" aria-hidden="true">1</div><div><h3 style="margin:0 0 6px">Señales de alerta</h3><p>Endeudamiento, cambios de humor, secreto con el móvil, microapuestas constantes. Detectarlo a tiempo marca la diferencia.</p></div></div>
+        <div class="card resource"><div class="icon" aria-hidden="true">2</div><div><h3 style="margin:0 0 6px">Herramientas prácticas</h3><p>Bloqueo de apps, límites de gasto, educación financiera básica y acompañamiento psicológico.</p></div></div>
+        <div class="card resource"><div class="icon" aria-hidden="true">3</div><div><h3 style="margin:0 0 6px">Recursos de ayuda</h3><p>Asociaciones, líneas de ayuda y servicios públicos. Incluye guías descargables para familias y centros educativos.</p></div></div>
+      </div>
+    </section>
+
+    <!-- RUTA: SOBRE NOSOTROS -->
+    <section class="route" data-route="sobre-nosotros">
+      <h2>Sobre nosotros</h2>
+      <div class="about">
+        <div class="card">
+          <p style="margin-top:0"><strong>Misión:</strong> Hablar con sinceridad sobre la ludopatía y sus consecuencias para crear conciencia y prevenir.</p>
+          <p><strong>Visión:</strong> Una comunidad informada que entiende los riesgos del juego y apoya la recuperación.</p>
+          <div><span class="pill">Empatía</span><span class="pill">Transparencia</span><span class="pill">Honestidad</span><span class="pill">Conciencia</span></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0">Equipo</h3>
+          <p><strong>Anthony & Pau</strong> — Creadores del podcast. Amamos el formato por su cercanía y su capacidad para educar sin juzgar.</p>
+          <p>Invitamos a psicólogos, exjugadores, expertos legales y educadores para aportar visiones complementarias.</p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:22px">
+        <h3 style="margin:0 0 8px">Nuestra historia</h3>
+        <p>Espacio para el texto largo del dossier (puedo integrarlo literal del PDF si me lo confirmas). Incluiremos fotos, líneas de tiempo y citas destacadas.</p>
+      </div>
+    </section>
+
+    <!-- RUTA: EVENTO -->
+    <section class="route" data-route="evento">
+      <h2>Esdeveniment</h2>
+      <div class="card"><p><strong>Presentación en directo + mesa redonda</strong> — Barcelona, 15 de diciembre, 18:00h. Entrada gratuita con registro.</p><div class="actions" style="margin-top:10px"><a class="btn alt" href="#/suscripcion">Reservar plaza</a><a class="btn" href="docs/programa-evento.pdf" download>Programa</a></div></div>
+    </section>
+
+    <!-- RUTA: MERCH -->
+    <section class="route" data-route="merch">
+      <h2>Botiga (merxandatge)</h2>
+      <div class="grid cols-3">
+        <div class="card product"><img loading="lazy" src="img/merch-gorra.jpg" alt="Gorra Aquí y Ahora"><div><h3 style="margin:0 0 6px">Gorra bordada</h3><p>Algodón orgánico. Azul petróleo. Talla única.</p><div class="actions"><a class="btn alt" href="#" aria-label="Comprar gorra">Comprar</a></div></div></div>
+        <div class="card product"><img loading="lazy" src="img/merch-camiseta.jpg" alt="Camiseta Aquí y Ahora"><div><h3 style="margin:0 0 6px">Camiseta unisex</h3><p>Beige con logotipo. 100% algodón. Tallas S–XL.</p><div class="actions"><a class="btn alt" href="#" aria-label="Comprar camiseta">Comprar</a></div></div></div>
+        <div class="card product"><img loading="lazy" src="img/merch-pegatinas.jpg" alt="Pack de pegatinas"><div><h3 style="margin:0 0 6px">Stickers</h3><p>Pack de 6 pegatinas para portátil y libreta.</p><div class="actions"><a class="btn alt" href="#" aria-label="Comprar pegatinas">Comprar</a></div></div></div>
+      </div>
+    </section>
+
+    <!-- RUTA: BLOG -->
+    <section class="route" data-route="blog">
+      <h2>Blog</h2>
+      <div class="grid cols-2">
+        <article class="card post"><img loading="lazy" src="img/blog-tendencias.jpg" alt="Gráfico sobre tendencias del juego online"><div><h3 style="margin:0 0 6px">Tendencias 2025</h3><p>Cómo evolucionan las plataformas de microapuestas y qué implicaciones tienen para adolescentes.</p><a class="cta" href="#">Leer</a></div></article>
+        <article class="card post"><img loading="lazy" src="img/blog-preferencias.jpg" alt="Jóvenes usando el móvil"><div><h3 style="margin:0 0 6px">Preferencias de consumo</h3><p>Formatos que mejor funcionan para educar en redes: clips, carruseles y mini guías.</p><a class="cta" href="#">Leer</a></div></article>
+        <article class="card post"><img loading="lazy" src="img/blog-competencia.jpg" alt="Comparativa de webs similares"><div><h3 style="margin:0 0 6px">Análisis de competencia</h3><p>Qué aportan las webs y podcasts del sector y dónde encontramos nuestro valor diferencial.</p><a class="cta" href="#">Leer</a></div></article>
+        <article class="card post"><img loading="lazy" src="img/blog-report-en.jpg" alt="Informe en inglés"><div><h3 style="margin:0 0 6px">Trend report (EN)</h3><p>Resumen en inglés para agentes y colaboradores internacionales.</p><a class="cta" href="#">Leer</a></div></article>
+      </div>
+    </section>
+
+    <!-- RUTA: SUSCRIPCIÓN -->
+    <section class="route" data-route="suscripcion">
+      <h2>Suscríbete</h2>
+      <div class="grid cols-2">
+        <form class="card" onsubmit="handleSubscribe(event)">
+          <p style="margin-top:0">Recibe avisos de nuevos episodios, materiales para clases y plazas para eventos.</p>
+          <label>Email<br><input required type="email" name="email" placeholder="tucorreo@ejemplo.com" style="width:100%;padding:10px;border-radius:10px;border:1px solid #cbd5e1;margin-top:6px"></label>
+          <label style="display:flex;gap:8px;align-items:start;margin-top:10px"><input type="checkbox" required aria-describedby="consentHelp"> Acepto la política de privacidad.</label>
+          <small id="consentHelp">Podrás darte de baja cuando quieras.</small>
+          <button class="cta" type="submit" style="border:none;cursor:pointer;margin-top:10px">Quiero suscribirme</button>
+          <p id="subStatus" style="margin:10px 0 0;color:#0f5132;display:none">¡Listo! Revisa tu correo para confirmar.</p>
+        </form>
+        <div class="card"><h3 style="margin-top:0">Qué recibirás</h3><ul><li>Notificación de cada episodio (quincenal).</li><li>Guías descargables y plantillas educativas.</li><li>Plazas de eventos y talleres.</li></ul></div>
+      </div>
+    </section>
+
+    <!-- RUTA: CONTACTO -->
+    <section class="route" data-route="contacto">
+      <h2>Contacto</h2>
+      <div class="grid cols-2">
+        <form class="card" onsubmit="handleSubmit(event)">
+          <label>Nombre<br><input required type="text" name="nombre" style="width:100%;padding:10px;border-radius:10px;border:1px solid #cbd5e1;margin-top:6px"></label><br>
+          <label>Email<br><input required type="email" name="email" style="width:100%;padding:10px;border-radius:10px;border:1px solid #cbd5e1;margin-top:6px"></label><br>
+          <label>Mensaje<br><textarea required name="mensaje" rows="5" style="width:100%;padding:10px;border-radius:10px;border:1px solid #cbd5e1;margin-top:6px"></textarea></label><br>
+          <button class="cta" type="submit" style="border:none;cursor:pointer">Enviar</button>
+          <p id="formStatus" style="margin:10px 0 0;color:#0f5132;display:none">¡Gracias! Hemos recibido tu mensaje.</p>
+        </form>
+        <div class="card"><h3 style="margin-top:0">Colabora o participa</h3><p>¿Eres profesional de la salud, docente o quieres contar tu historia? Escríbenos. Buscamos colaboraciones para episodios y acciones educativas.</p><p><strong>Email:</strong> <a href="mailto:aquiyahora2007@gmail.com">aquiyahora2007@gmail.com</a></p><p><strong>Instagram:</strong> <a href="https://instagram.com/aqui_y_ahora.2025" target="_blank" rel="noopener">@aqui_y_ahora.2025</a></p><p><strong>YouTube:</strong> @aqui_y_ahora.2025</p><p><strong>TikTok:</strong> <a href="https://www.tiktok.com/@aqu.y.ahora03.2025" target="_blank" rel="noopener">@aqu.y.ahora03.2025</a></p><p><strong>Spotify:</strong> @aqui_y_ahora.2025</p></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer role="contentinfo">
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px;">
+        <div>
+          <h3 style="font-size:1.2rem;margin-top:0;font-weight:600;">Aquí y Ahora</h3>
+          <p style="font-size:.95rem;line-height:1.5;">Podcast sobre ludopatía, conciencia y prevención. Historias reales, expertos y recursos para entender el impacto del juego en la sociedad.</p>
+        </div>
+        <div>
+          <h3 style="font-size:1.1rem;font-weight:600;">Explorar</h3>
+          <ul style="list-style:none;padding:0;margin:0;line-height:1.8;">
+            <li><a href="#/episodios" style="color:#F5E8D0;">Episodios</a></li>
+            <li><a href="#/educacion" style="color:#F5E8D0;">Educación y prevención</a></li>
+            <li><a href="#/sobre-nosotros" style="color:#F5E8D0;">Sobre nosotros</a></li>
+            <li><a href="#/contacto" style="color:#F5E8D0;">Contacto</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-size:1.1rem;font-weight:600;">Más</h3>
+          <ul style="list-style:none;padding:0;margin:0;line-height:1.8;">
+            <li><a href="faqs.html" style="color:#F5E8D0;">Preguntas frecuentes (FAQ)</a></li>
+            <li><a href="politica-privacidad.html" style="color:#F5E8D0;">Política de privacidad</a></li>
+            <li><a href="colabora.html" style="color:#F5E8D0;">Colabora</a></li>
+            <li><a href="https://instagram.com/aqui_y_ahora.2025" target="_blank" style="color:#F5E8D0;" rel="noopener">Instagram</a></li>
+            <li><a href="https://open.spotify.com/show/..." target="_blank" style="color:#F5E8D0;">Spotify</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <hr style="border:1px solid rgba(255,255,255,.15);margin:30px 0;">
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:.9rem;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="img/logo.png" alt="Logo mini" style="width:36px;height:36px;border-radius:50%;">
+          <strong>AQUÍ Y AHORA</strong> · Podcast
+        </div>
+        <div>© <span id="year"></span> Aquí y Ahora · Todos los derechos reservados.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"PodcastSeries","name":"Aquí y Ahora","inLanguage":"es","description":"Podcast sobre ludopatía, prevención y salud mental.","image":"img/og-cover.png","url":"https://tusitio.com","publisher":{"@type":"Organization","name":"Aquí y Ahora"}}</script>
+
+  <!-- Scripts: router + interacciones + fondo -->
+  <script>
+    // Año del footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Router muy simple (hash-based) -> simula "otra página" sin recargar
+    const routes = document.querySelectorAll('.route');
+    function render(){
+      const hash = location.hash.replace('#/','') || 'home';
+      routes.forEach(r=>r.classList.toggle('active', r.dataset.route===hash));
+      // scroll arriba cuando cambiamos de "página"
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    window.addEventListener('hashchange', render); render();
+
+    // Formularios demo
+    function handleSubmit(e){ e.preventDefault(); const p=document.getElementById('formStatus'); p.style.display='block'; e.target.reset(); }
+    function handleSubscribe(e){ e.preventDefault(); const p=document.getElementById('subStatus'); p.style.display='block'; e.target.reset(); }
+
+    // Fondo que sigue al cursor (gradiente + partículas en canvas)
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles, mouse = {x:innerWidth/2, y:innerHeight/2};
+
+    function resize(){ w = canvas.width = innerWidth; h = canvas.height = innerHeight; initParticles(); }
+    window.addEventListener('resize', resize);
+
+    function initParticles(){
+      const count = Math.min(140, Math.floor((w*h)/18000)); // escala con la pantalla
+      particles = Array.from({length:count},()=>({
+        x: Math.random()*w,
+        y: Math.random()*h,
+        vx: (Math.random()-.5)*0.4,
+        vy: (Math.random()-.5)*0.4,
+        r: Math.random()*2+0.6
+      }));
+    }
+
+    window.addEventListener('mousemove', e=>{ mouse.x=e.clientX; mouse.y=e.clientY; document.documentElement.style.setProperty('--mx', mouse.x+'px'); document.documentElement.style.setProperty('--my', mouse.y+'px');});
+    window.addEventListener('touchmove', e=>{ if(e.touches[0]){ mouse.x=e.touches[0].clientX; mouse.y=e.touches[0].clientY; document.documentElement.style.setProperty('--mx', mouse.x+'px'); document.documentElement.style.setProperty('--my', mouse.y+'px'); }} , {passive:true});
+
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      // líneas suaves entre partículas cercanas
+      for(let i=0;i<particles.length;i++){
+        const p = particles[i];
+        // ligero movimiento hacia el cursor
+        const dx = (mouse.x - p.x); const dy = (mouse.y - p.y);
+        p.vx += dx * 0.00003; p.vy += dy * 0.00003;
+        p.vx *= 0.98; p.vy *= 0.98; // fricción
+        p.x += p.vx; p.y += p.vy;
+        if(p.x<0||p.x>w) p.vx*=-1; if(p.y<0||p.y>h) p.vy*=-1;
+        ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle='rgba(0,52,63,0.35)'; ctx.fill();
+        for(let j=i+1;j<particles.length;j++){
+          const q = particles[j];
+          const ddx = p.x-q.x, ddy=p.y-q.y; const dist = Math.hypot(ddx,ddy);
+          if(dist<120){ ctx.strokeStyle='rgba(0,52,63,'+(0.18*(1-dist/120))+')'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke(); }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    resize(); draw();
+  </script>
+
+  <!-- ADDON: hace que el logo + “AQUÍ Y AHORA” vuelvan al Home -->
+  <script>
+    (function(){
+      const brand = document.querySelector('.brand');
+      if(!brand) return;
+
+      // Accesibilidad sin modificar el HTML original
+      brand.setAttribute('role','link');
+      brand.setAttribute('aria-label','Ir al inicio');
+      brand.tabIndex = 0;
+
+      function goHome(ev){
+        if(ev){ ev.preventDefault && ev.preventDefault(); }
+        location.hash = '#/home';
+        window.scrollTo({top:0, behavior:'smooth'});
+      }
+
+      brand.addEventListener('click', goHome);
+      brand.addEventListener('keydown', function(ev){
+        const k = ev.key || ev.code;
+        if(k === 'Enter' || k === ' ' || k === 'Spacebar'){ goHome(ev); }
+      });
+    })();
+  </script>
+</body>
+</html>
